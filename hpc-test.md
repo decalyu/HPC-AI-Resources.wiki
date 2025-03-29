@@ -343,7 +343,7 @@ print(f"Created FAISS index with {index.ntotal} vectors of dimension {dimension}
 1️⃣ Click **+ Code** in the top left to add a new code cell.  
 2️⃣ Copy and paste the following code into the new code cell.  
 
-🔗 [ChatGPT prompt to generate the code]()
+🔗 [ChatGPT prompt to generate the code](https://chatgpt.com/share/67e7a2b4-d8b8-8011-843b-79c392e42ee8)
 
 ```python
 # Load a text generation model
@@ -361,7 +361,8 @@ except Exception as e:
     
     model = mock_model
 ```
-🔗 [ChatGPT explanation for the code](https://chatgpt.com/share/67e79f28-52a0-8011-baa6-18fbf2fce8f0)
+
+🔗 [ChatGPT explanation for the code](https://chatgpt.com/share/67e7a2dc-6488-8011-a54b-2151d72489e2)
 
 3️⃣ Click **Run** (▶) to load the text generation model!<br>
 
