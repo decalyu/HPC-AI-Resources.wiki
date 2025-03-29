@@ -248,7 +248,7 @@ print(playstore_df.head())
 1️⃣ Click **+ Code** in the top left to add a new code cell.  
 2️⃣ Copy and paste the following code into the new code cell.  
 
-🔗 [ChatGPT prompt to generate the code]()
+🔗 [ChatGPT prompt to generate the code](https://chatgpt.com/share/67e79d8f-cfe4-8011-9e92-7d537e1eb102)
 
 ```python
 # Import required libraries
@@ -256,7 +256,7 @@ import numpy as np
 from transformers import pipeline
 import faiss
 ```
-🔗 [ChatGPT explanation for the code]()
+🔗 [ChatGPT explanation for the code](https://chatgpt.com/share/67e79dd7-4ef0-8011-95f1-c08f0cee6274)
 
 3️⃣ Click **Run** (▶) to import the libraries!<br>
 
@@ -273,7 +273,7 @@ import faiss
 1️⃣ Click **+ Code** in the top left to add a new code cell.  
 2️⃣ Copy and paste the following code into the new code cell. 
  
-🔗 [ChatGPT prompt to generate the code]()
+🔗 [ChatGPT prompt to generate the code](https://chatgpt.com/share/67e79e1d-1ba8-8011-8100-ec59b0a9be37)
 
 ```python
 # Define a simple function to create embeddings for our text data
@@ -306,7 +306,7 @@ embeddings = create_embeddings(app_descriptions)
 print(f"Generated embeddings with shape: {embeddings.shape}")
 ```
 
-🔗 [ChatGPT explanation for the code]()
+🔗 [ChatGPT explanation for the code](https://chatgpt.com/share/67e79e4a-7df4-8011-adbd-30c18ea36e26)
 
 3️⃣ Click **Run** (▶) to create embeddings!<br>
 
@@ -315,10 +315,11 @@ print(f"Generated embeddings with shape: {embeddings.shape}")
 ## Step 3: Build a FAISS Index for Retrieval
 
 ### **➕🐍 Add a New Code Cell**  
-1️⃣ Click **+ Code** in the top left to add a new code cell.  
 
+1️⃣ Click **+ Code** in the top left to add a new code cell.  
 2️⃣ Copy and paste the following code into the new code cell.  
-🔗 [ChatGPT prompt to generate the code]()
+
+🔗 [ChatGPT prompt to generate the code](https://chatgpt.com/share/67e79ec6-997c-8011-98d8-af9c91e7f80b)
 
 ```python
 # Build a FAISS index for fast similarity search
@@ -329,7 +330,7 @@ index.add(embeddings)  # Add our embeddings to the index
 print(f"Created FAISS index with {index.ntotal} vectors of dimension {dimension}")
 ```
 
-🔗 [ChatGPT explanation for the code]()
+🔗 [ChatGPT explanation for the code](https://chatgpt.com/share/67e79ee9-a1b0-8011-9ead-367faf184a53)
 
 3️⃣ Click **Run** (▶) to build the search index!<br>
 
@@ -360,7 +361,7 @@ except Exception as e:
     
     model = mock_model
 ```
-🔗 [ChatGPT explanation for the code]()
+🔗 [ChatGPT explanation for the code](https://chatgpt.com/share/67e79f28-52a0-8011-baa6-18fbf2fce8f0)
 
 3️⃣ Click **Run** (▶) to load the text generation model!<br>
 
@@ -374,7 +375,7 @@ If there's an issue, a fallback mock model will kick in to keep things running s
 1️⃣ Click **+ Code** in the top left to add a new code cell.  
 2️⃣ Copy and paste the following code into the new code cell.  
 
-🔗 [ChatGPT prompt to generate the code]()
+🔗 [ChatGPT prompt to generate the code](https://chatgpt.com/share/67e7a042-ffe4-8011-b764-8261097b0e46)
 
 ```python
 # Define a user query
@@ -407,7 +408,7 @@ Based on the above information, please answer the query.
 print("\nAugmented prompt created for the language model")
 ```
 
-🔗 [ChatGPT explanation for the code]()
+🔗 [ChatGPT explanation for the code](https://chatgpt.com/share/67e7a071-74f8-8011-8522-f1b1584bcaf9)
 
 3️⃣ Click **Run** (▶) to retrieve relevant information!<br>
 
@@ -423,7 +424,7 @@ print("\nAugmented prompt created for the language model")
 1️⃣ Click **+ Code** in the top left to add a new code cell.  
 2️⃣ Copy and paste the following code into the new code cell.  
 
-🔗 [ChatGPT prompt to generate the code]()
+🔗 [ChatGPT prompt to generate the code](https://chatgpt.com/share/67e7a097-f9a0-8011-a4fe-a6d7eb23fd69)
 
 ```python
 # Generate response based on the augmented prompt
@@ -439,7 +440,7 @@ generated_response = output[0]['generated_text']
 print("\nGenerated Answer:", generated_response)
 ```
 
-🔗 [ChatGPT explanation for the code]()
+🔗 [ChatGPT explanation for the code](https://chatgpt.com/share/67e7a0ba-01dc-8011-8a61-496cfe091d52)
 
 3️⃣ Click **Run** (▶) to generate the response!<br>
 
