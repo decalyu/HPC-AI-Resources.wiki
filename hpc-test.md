@@ -409,7 +409,7 @@ print("\nAugmented prompt created for the language model")
 
 ✅ Augmented prompt created successfully! Your query has been matched with the top 5 most similar documents from the knowledge base. Ready for the language model to work its magic! 🔍🤖✨🎉
 
-🎯 **Challenge**: Replace the default query with your own question about apps, such as "What are popular gaming apps?" 
+🎯 **Challenge**: Replace the default query with your own question about apps, such as "What are popular gaming apps?" <br>
 💡 **Extra Tip**: Try modifying both the query text and the number of documents to retrieve (k value) to see how it affects your results.
 
 ## Step 6: Generate a Response
