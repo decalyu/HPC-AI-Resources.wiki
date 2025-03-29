@@ -238,7 +238,7 @@ print(playstore_df.head())
 
 3️⃣ Click **Run** (▶) and check the output.<br>
 
-✅ **Now your dataset is clean and ready for retrieval-augmented generation.**
+✅ Data cleaning completed! Your dataset is now free of missing values and duplicates. Ready for accurate analysis! 📊✨🎉
 
 ---
 
@@ -259,7 +259,8 @@ import faiss
 🔗 [ChatGPT explanation for the code]()
 
 3️⃣ Click **Run** (▶) to import the libraries!<br>
-✅ Libraries imported successfully!
+
+✅ Required libraries imported successfully! Ready to roll with NumPy, Transformers, and FAISS. 📚🤖✨🎉
 
 ## Step 2: Create Text Embeddings
 
@@ -304,7 +305,8 @@ print(f"Generated embeddings with shape: {embeddings.shape}")
 🔗 [ChatGPT explanation for the code]()
 
 3️⃣ Click **Run** (▶) to create embeddings!<br>
-✅ Embeddings created successfully!
+
+✅ Embeddings generated! You've successfully created a knowledge base with 1000 app descriptions and embeddings. Ready for further analysis! 📊✨🎉
 
 ## Step 3: Build a FAISS Index for Retrieval
 
@@ -326,7 +328,8 @@ print(f"Created FAISS index with {index.ntotal} vectors of dimension {dimension}
 🔗 [ChatGPT explanation for the code]()
 
 3️⃣ Click **Run** (▶) to build the search index!<br>
-✅ FAISS index created successfully!
+
+✅ FAISS index created successfully! You've added 1000 vectors to the index, ready for fast similarity searches. 🚀🔍🎉
 
 ## Step 4: Load a Text Generation Model
 
@@ -356,7 +359,9 @@ except Exception as e:
 🔗 [ChatGPT explanation for the code]()
 
 3️⃣ Click **Run** (▶) to load the text generation model!<br>
-✅ Text generation model loaded successfully!
+
+✅ Model loaded successfully! You've got GPT-2 ready for text generation. 📚🤖✨🎉
+If there's an issue, a fallback mock model will kick in to keep things running smoothly. 🚑👌
 
 ## Step 5: Define Query and Retrieve Information
 
@@ -401,7 +406,8 @@ print("\nAugmented prompt created for the language model")
 🔗 [ChatGPT explanation for the code]()
 
 3️⃣ Click **Run** (▶) to retrieve relevant information!<br>
-✅ Retrieved similar documents and created augmented prompt!
+
+✅ Augmented prompt created successfully! Your query has been matched with the top 5 most similar documents from the knowledge base. Ready for the language model to work its magic! 🔍🤖✨🎉
 
 ## Step 6: Generate a Response
 
@@ -429,7 +435,8 @@ print("\nGenerated Answer:", generated_response)
 🔗 [ChatGPT explanation for the code]()
 
 3️⃣ Click **Run** (▶) to generate the response!<br>
-✅ Generated response based on retrieved information!
+
+✅ Response generated! Your language model has crafted an answer based on the augmented prompt. Ready to see the AI’s take on your query! 🤖✨🎉
 
 ---
 
