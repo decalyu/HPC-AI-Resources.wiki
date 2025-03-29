@@ -185,10 +185,10 @@ import pandas as pd
 import os  
 
 # Define dataset path
-dataset_path = "/playstore_data/Google-Playstore.csv"  
+dataset_path = "~/rag_project/Google-Playstore-Sample.csv"  
 
 # Load dataset into Pandas DataFrame
-playstore_df = pd.read_csv(dataset_path)
+playstore_df = pd.read_csv(os.path.expanduser(dataset_path))  
 
 # Display first few rows
 print(playstore_df.head())  
