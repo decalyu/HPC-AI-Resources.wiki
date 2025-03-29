@@ -184,7 +184,7 @@ import pandas as pd
 import os  
 
 # Define dataset path
-dataset_path = "~/playstore_data/Google-Playstore.csv"   
+dataset_path = "~/rag_project/Google-Playstore-Sample.csv"  
 
 # Load dataset into Pandas DataFrame
 playstore_df = pd.read_csv(os.path.expanduser(dataset_path))  
@@ -337,6 +337,22 @@ Based on the above information, please answer the query.
 """
 
 print("\nAugmented prompt created for the language model")
+
+# Make sure to load the model BEFORE trying to use it
+# Load a text generation model
+try:
+    # Try to load the text generation model
+    model = pipeline("text-generation", model="gpt2")
+    print("Successfully loaded GPT-2 model")
+except Exception as e:
+    print(f"Error loading model: {e}")
+    print("Using a fallback mock model for demonstration")
+    
+    # Define a mock model function
+    def mock_model(prompt, max_length=100, truncation=True):
+        return [{"generated_text": f"This is a mock response to: '{prompt}'"}]
+    
+    model = mock_model
 ```
 
 ## Step 6: Generate a Response  
