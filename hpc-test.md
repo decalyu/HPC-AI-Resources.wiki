@@ -27,7 +27,7 @@ Traditional LLMs struggle with retrieving up-to-date information. **RAG enhances
 ## 🏗 **RAG System Architecture**
 ### 📊 **Workflow Diagram**
 
-<img src="https://github.com/user-attachments/assets/acab4adb-8f41-46ed-8cb6-d5d11ab2c072" width="550">
+![RAG Workflow](https://github.com/user-attachments/assets/acab4adb-8f41-46ed-8cb6-d5d11ab2c072)
 
 Source: [What is Retrieval-Augmented Generation?](https://aws.amazon.com/what-is/retrieval-augmented-generation/)
 
@@ -56,7 +56,6 @@ Source: [What is Retrieval-Augmented Generation?](https://aws.amazon.com/what-is
 ✔ **More Context-Aware 📌** – Uses retrieved data to **enhance LLM responses**.  
 ✔ **Scalable & Efficient ⚡** – Works with **large document repositories** without retraining the model.  
 ✔ **Improves Accuracy 🎯** – Ensures answers **align with verified sources**.  
-
 
 
 ## 🔄 **Example Use Case**
@@ -368,48 +367,20 @@ import seaborn as sns
 # Set figure size for better visualization
 plt.figure(figsize=(12, 5))  
 
-# Identify the category column (may vary between datasets)
-category_column = None
-potential_columns = ['Category', 'category', 'App Category', 'Genres']
-for col in potential_columns:
-    if col in playstore_df.columns:
-        category_column = col
-        break
+# Create bar plot for app categories
+sns.countplot(x=playstore_df["Category"])  
 
-if category_column:
-    # Create bar plot for app categories
-    category_counts = playstore_df[category_column].value_counts().head(15)  # Top 15 categories
-    sns.barplot(x=category_counts.index, y=category_counts.values)
-    
-    # Rotate x-axis labels for readability
-    plt.xticks(rotation=90)  
-    
-    # Set title
-    plt.title(f"Top 15 App Categories in Google Playstore")  
-    
-    # Add labels
-    plt.xlabel("Category")
-    plt.ylabel("Count")
-    
-    # Adjust layout
-    plt.tight_layout()
-    
-    # Display the plot
-    plt.show()
-else:
-    print("Could not find a category column in the dataset.")
-    
-    # As a fallback, plot the distribution of another interesting column
-    numeric_columns = playstore_df.select_dtypes(include=[np.number]).columns
-    if len(numeric_columns) > 0:
-        plt.figure(figsize=(10, 6))
-        sns.histplot(playstore_df[numeric_columns[0]].dropna())
-        plt.title(f"Distribution of {numeric_columns[0]}")
-        plt.tight_layout()
-        plt.show()
+# Rotate x-axis labels for readability
+plt.xticks(rotation=90)  
+
+# Set title
+plt.title("Distribution of App Categories in Google Playstore")  
+
+# Display the plot
+plt.show()
 ```
 
-This version handles different possible column names for categories across different datasets, making it more robust.
+This visualization code uses `sns.countplot()` to directly count and visualize the frequencies of each category.
 
 ---
 
@@ -434,9 +405,9 @@ If you encounter any errors during this workshop:
 ### 🔗 Additional AI & HPC Resources 📚  
 
 - [Project Jupyter Documentation](https://docs.jupyter.org/en/latest/)     
-- [Python Introduction](https://www.w3schools.com/python/python_intro.asp) (Use only the two green buttons "Previous" and "Next" to navigate the tutorial and avoid ads.)<br>      
+- [Python Introduction](https://www.w3schools.com/python/python_intro.asp) (Use only the two green buttons "Previous" and "Next" to navigate the tutorial and avoid ads.)    
 - [Microsoft: RAG and Knowledge Retrieval Fundamentals](https://learn.microsoft.com/en-us/shows/rag-time-ai-learning/rag-and-knowledge-retrieval-fundamentals)
-- [ACCESS CI](https://access-ci.org/get-started/for-educators/) (Free access to HPC for all using the Advanced Cyberinfrastructure Coordination Ecosystem: Services & Support (ACCESS) U.S. government program)<br>
+- [ACCESS CI](https://access-ci.org/get-started/for-educators/) (Free access to HPC for all using the Advanced Cyberinfrastructure Coordination Ecosystem: Services & Support (ACCESS) U.S. government program)
 
 🎉 Keep learning AI, and see you at the next workshop! 🚀
 
