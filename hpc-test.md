@@ -27,7 +27,7 @@ Traditional LLMs struggle with retrieving up-to-date information. **RAG enhances
 ## 🏗 **RAG System Architecture**
 ### 📊 **Workflow Diagram**
 
-![RAG Workflow](https://github.com/user-attachments/assets/acab4adb-8f41-46ed-8cb6-d5d11ab2c072)
+<img src="https://github.com/user-attachments/assets/acab4adb-8f41-46ed-8cb6-d5d11ab2c072" width="550">
 
 Source: [What is Retrieval-Augmented Generation?](https://aws.amazon.com/what-is/retrieval-augmented-generation/)
 
@@ -93,16 +93,16 @@ By combining **retrieval** with **generation**, RAG **significantly improves res
 1️⃣ Go to [CSUSB HPC](https://csusb-hpc.nrp-nautilus.io/) if you're a student or teacher at CSUSB. If not, ask a teacher from your school to create an account for you using the [ACCESS CI](https://access-ci.org/get-started/for-educators/) program, which provides free access to computing tools like Jupyter for classroom use.<br>
 2️⃣ Click **CI Logon** to log in using your school account.<br>
 3️⃣ Select the GPU model that best fits your needs.<br>
-4️⃣ After logging in, you'll be taken to the JupyterLab interface.<br>
-5️⃣ First, create a new Jupyter Notebook by clicking on the "Python 3" icon under "Notebook" in the Launcher tab.<br>
-6️⃣ Then, to install dependencies, click on the "+" button in the top left corner and select "Terminal" from the dropdown menu.<br>
-✅ Now you have both a Jupyter Notebook and a Terminal ready to use!
+4️⃣ After logging in, Welcome to JupyterLab.<br>
+✅ You're ready to go!
 
-**Important Note:** We'll be switching between the Terminal (for installing packages) and the Jupyter Notebook (for running code). Make sure you're in the correct environment when following each step.
+**Important:** Make sure to select **Python 3** as your notebook kernel. This is essential for all code in this tutorial to work correctly!
+            ** We'll be switching between the Terminal (for installing packages) and the Jupyter Notebook (for running code). Make sure you're in the correct environment when following each step.
 
 ---
 
 ## 💻 **3. Install Dependencies, Setup Kaggle, and Download Dataset**
+⚠️ Switch back to your Terminal for the following steps.
 
 1️⃣ Click **Terminal** in JupyterLab.    
 2️⃣ Run the following commands:    
@@ -171,7 +171,15 @@ ls -lh
 
 ## 📚 **4: Load and Preprocess the Dataset in Jupyter Notebook**
 
-**⚠️ Switch back to your Jupyter Notebook** for the following steps.
+**⚠️ Switch back to your Jupyter Notebook** for the following steps.<br>
+
+🐍 Create a New Python Notebook 📓<br>
+1️⃣ Click on the "+" button in the top left corner of the JupyterLab interface<br>
+2️⃣ Select "Python 3 (ipykernel)" under the "Notebook" section<br>
+3️⃣ This will create a new untitled Jupyter notebook where you can run your Python code<br>
+4️⃣ You can rename the notebook by right-clicking on "Untitled.ipynb" in the file browser and selecting "Rename" ✏️<br>
+5️⃣ Choose a name you like for your notebook! Maybe "RAG_Workshop" or "MyFirstRAG" 🚀<br>
+
 ## Step 1: Load the Dataset into a Pandas DataFrame 
    
 ### **➕🐍 Add a New Code Cell**    
@@ -471,14 +479,6 @@ plt.show()
 ✅ **Download and process large datasets efficiently**   
 ✅ **Generate responses using an AI model**   
 ✅ **Analyze and visualize retrieval success**
-
-### 🛠️ Troubleshooting Tips
-If you encounter any errors during this workshop:
-
-1. **Dataset Issues**: Try the alternative dataset download commands provided
-2. **Import Errors**: Make sure all packages are installed in the Terminal before running notebook cells
-3. **PyTorch Errors**: If you see tensor-related errors, confirm PyTorch is installed with `pip install --user torch`
-4. **FAISS Errors**: If FAISS is not working properly, try installing CPU version with `pip install --user faiss-cpu`
 
 🚀 **Next Workshop:** [🔍 Ethical AI & Future Trends](https://github.com/DrAlzahrani/HPC-AI-Resources/wiki/hpc-ethical-ai)  
 
