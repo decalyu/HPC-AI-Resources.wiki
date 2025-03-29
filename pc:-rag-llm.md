@@ -202,7 +202,7 @@ import pandas as pd
 1️⃣ Click **+ Code** in the top left to add a new code cell.  
 2️⃣ Copy and paste the following code into the new code cell.  
 
-🔗 [ChatGPT prompt to generate the code](https://chatgpt.com/share/67e4b76e-af5c-8011-9981-c235b7717aec)
+🔗 [ChatGPT prompt to generate the code](https://chatgpt.com/share/67e76664-30bc-8011-a40b-bec4448e530f)
 
 ```python
 # Load a small dataset to use as our knowledge base
@@ -234,6 +234,8 @@ for i in range(3):  # Show 3 examples
 ### **➕🐍 Add a New Code Cell**  
 1️⃣ Click **+ Code** in the top left to add a new code cell.  
 2️⃣ Copy and paste the following code into the new code cell.  
+
+🔗 [ChatGPT prompt to generate the code](https://chatgpt.com/share/67e767f2-1bd0-8011-b994-ba84aff04d50)
 
 ```python
 # Load the tokenizer for processing text input
@@ -302,6 +304,8 @@ def simulate_rag_response(question, additional_context=""):
 print("\nSimulated RAG system is ready!")
 ```
 
+🔗 [ChatGPT explanation for the code](https://chatgpt.com/share/67e7683a-d9e4-8011-b92b-d0ecf14dda36)
+
 3️⃣ **Click Run (▶) to load the RAG model components.**
 
 📌 **Note:** When running this step, you may see a prompt asking:
@@ -320,7 +324,7 @@ Type **'y'** and press **Enter** to allow the model to load properly. This is re
 1️⃣ Click **+ Code** in the top left to add a new code cell.  
 2️⃣ Copy and paste the following code into the new code cell.  
 
-🔗 [[ChatGPT prompt to generate the code](https://chatgpt.com/share/67e4b892-5de4-8011-b0d9-b301ab8ed253)](https://chatgpt.com/share/67e4b892-5de4-8011-b0d9-b301ab8ed253)
+🔗 [ChatGPT prompt to generate the code](https://chatgpt.com/share/67e76888-7d24-8011-ba47-8761c866db27)
 
 ```python
 # Define a function to generate responses using our simulated RAG system
@@ -338,7 +342,7 @@ print("\n✨ Generated Answer:")
 print(response)
 ```
 
-🔗 [[ChatGPT explanation for the code](https://chatgpt.com/share/67e4b857-5190-8011-937f-f2243ad226c1)](https://chatgpt.com/share/67e4b857-5190-8011-937f-f2243ad226c1)
+🔗 [ChatGPT explanation for the code](https://chatgpt.com/share/67e768c3-e138-8011-a969-6eff04ca6467)
 
 3️⃣ **Click Run (▶) to generate a response using the complete RAG system.**
 
@@ -356,7 +360,7 @@ print(response)
 1️⃣ Click **+ Code** in the top left to add a new code cell.  
 2️⃣ Copy and paste the following code into the new code cell.  
 
-🔗 [[ChatGPT prompt to generate the code](https://chatgpt.com/share/67e4b93d-8364-8011-b620-4210763c0f7b)](https://chatgpt.com/share/67e4b93d-8364-8011-b620-4210763c0f7b)
+🔗 [ChatGPT prompt to generate the code](https://chatgpt.com/share/67e76978-ed74-8011-b5df-c86099941551)
 
 ```python
 # This function helps us see what documents were retrieved for a query
@@ -402,7 +406,7 @@ def inspect_retrieved_documents(question):
 inspect_retrieved_documents(query)
 ```
 
-🔗 [[ChatGPT explanation for the code](https://chatgpt.com/share/67e4b8dc-e824-8011-a867-22c3b3e7a0a7)](https://chatgpt.com/share/67e4b8dc-e824-8011-a867-22c3b3e7a0a7)
+🔗 [[ChatGPT explanation for the code](https://chatgpt.com/share/67e769b3-aed8-8011-9e02-a4251ec9fd16)
 
 3️⃣ **Click Run (▶) to visualize the retrieval process.**
 
