@@ -260,7 +260,11 @@ import faiss
 
 3️⃣ Click **Run** (▶) to import the libraries!<br>
 
-✅ Required libraries imported successfully! Ready to roll with NumPy, Transformers, and FAISS. 📚🤖✨🎉
+✅ Required libraries imported successfully! Ready to roll with NumPy, Transformers, and FAISS. 📚<br>
+
+⚠️ **Don't worry about that warning!** The message about "TqdmWarning: IProgress not found" is completely normal and won't affect your code at all.
+
+💡 **Pro tip:** This is just a suggestion about an optional update for progress bars. You can safely ignore it and continue with the workshop - everything will work perfectly fine!
 
 ## Step 2: Create Text Embeddings
 
