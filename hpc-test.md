@@ -163,7 +163,7 @@ ls -lh
 ```
 🔗 [ChatGPT explanation for the code](https://chatgpt.com/share/67cb1712-6940-8004-9dd6-df6e5b2542c1)
 
-3️⃣ **Click Run (▶) and check the output!** 
+3️⃣ **Click Run (▶) and check the output!** <br>
 
 ✅ **Now you have installed dependencies and downloaded the dataset! 🎉**
 
@@ -196,7 +196,7 @@ print(playstore_df.head())
 
 🔗 [ChatGPT explanation for the code](https://chatgpt.com/share/67cb1d6c-9c98-8004-8d4e-71cacaa3d24d)  
 
-3️⃣ Click **Run** (▶) and check the output.
+3️⃣ Click **Run** (▶) and check the output.<br>
 
 ✅ **You should now see your dataset displayed!** 🎉
 
@@ -228,7 +228,7 @@ print(playstore_df.head())
 
 🔗 [ChatGPT explanation for the code](https://chatgpt.com/share/67cb1dbe-8580-8004-8d58-e95625a51e73)   
 
-3️⃣ Click **Run** (▶) and check the output.
+3️⃣ Click **Run** (▶) and check the output.<br>
 
 ✅ **Now your dataset is clean and ready for retrieval-augmented generation.**
 
@@ -250,7 +250,7 @@ import faiss
 ```
 🔗 [ChatGPT explanation for the code]()
 
-3️⃣ Click **Run** (▶) to import the libraries!
+3️⃣ Click **Run** (▶) to import the libraries!<br>
 ✅ Libraries imported successfully!
 
 ## Step 2: Create Text Embeddings
@@ -295,7 +295,7 @@ print(f"Generated embeddings with shape: {embeddings.shape}")
 
 🔗 [ChatGPT explanation for the code]()
 
-3️⃣ Click **Run** (▶) to create embeddings!
+3️⃣ Click **Run** (▶) to create embeddings!<br>
 ✅ Embeddings created successfully!
 
 ## Step 3: Build a FAISS Index for Retrieval
@@ -317,7 +317,7 @@ print(f"Created FAISS index with {index.ntotal} vectors of dimension {dimension}
 
 🔗 [ChatGPT explanation for the code]()
 
-3️⃣ Click **Run** (▶) to build the search index!
+3️⃣ Click **Run** (▶) to build the search index!<br>
 ✅ FAISS index created successfully!
 
 ## Step 4: Load a Text Generation Model
@@ -347,7 +347,7 @@ except Exception as e:
 ```
 🔗 [ChatGPT explanation for the code]()
 
-3️⃣ Click **Run** (▶) to load the text generation model!
+3️⃣ Click **Run** (▶) to load the text generation model!<br>
 ✅ Text generation model loaded successfully!
 
 ## Step 5: Define Query and Retrieve Information
@@ -392,7 +392,7 @@ print("\nAugmented prompt created for the language model")
 
 🔗 [ChatGPT explanation for the code]()
 
-3️⃣ Click **Run** (▶) to retrieve relevant information!
+3️⃣ Click **Run** (▶) to retrieve relevant information!<br>
 ✅ Retrieved similar documents and created augmented prompt!
 
 ## Step 6: Generate a Response
@@ -420,7 +420,7 @@ print("\nGenerated Answer:", generated_response)
 
 🔗 [ChatGPT explanation for the code]()
 
-3️⃣ Click **Run** (▶) to generate the response!
+3️⃣ Click **Run** (▶) to generate the response!<br>
 ✅ Generated response based on retrieved information!
 
 ---
@@ -458,7 +458,7 @@ plt.show()
 
 3️⃣ Click **Run** (▶) and check the output.
 
-✅ **You should see a distribution of app categories.**
+✅ **You should see a distribution of app categories.**<br>
 
 <img src="https://github.com/user-attachments/assets/b1d73377-5b32-46de-9a8d-a38376673770" alt="Self-Service System" width="650">
 
