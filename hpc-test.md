@@ -184,7 +184,7 @@ import pandas as pd
 import os  
 
 # Define dataset path
-dataset_path = "~/rag_project/Google-Playstore-Sample.csv"  
+dataset_path = "~/playstore_data/Google-Playstore.csv"
 
 # Load dataset into Pandas DataFrame
 playstore_df = pd.read_csv(os.path.expanduser(dataset_path))  
