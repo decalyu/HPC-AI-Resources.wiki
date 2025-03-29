@@ -107,10 +107,9 @@ By combining **retrieval** with **generation**, RAG **significantly improves res
 1️⃣ Click **Terminal** in JupyterLab.    
 2️⃣ Run the following commands:    
 
-### **➕🐍 Add a New Code Cell**  
-1️⃣ Click **+ Code** in the top left to add a new code cell.  
-2️⃣ Copy and paste the following code into the new code cell.  
-🔗 [ChatGPT prompt to generate the code]()
+
+🔗 [ChatGPT prompt to generate the code](https://chatgpt.com/share/67e47823-3c90-8011-8100-ee17baede0a2)
+
 ```bash
 # Install Pandas, a powerful library for data manipulation and analysis, 
 # providing data structures like DataFrames for handling structured data.
@@ -135,9 +134,6 @@ pip install --user faiss-cpu
 # Install Hugging Face's Transformers library, which provides pre-trained models 
 # for various NLP tasks such as text classification, translation, and generation.
 pip install --user transformers   
-
-# Install PyTorch (required for tensor operations with transformers)
-pip install --user torch
 
 # Temporarily add Kaggle to your system PATH
 export PATH=~/.local/bin:$PATH  
@@ -165,8 +161,10 @@ unzip google-playstore-apps.zip
 # List extracted files to confirm successful download
 ls -lh  
 ```
-🔗 [ChatGPT explanation for the code]()
-3️⃣ Click **Run** (▶) and check the output!  
+🔗 [ChatGPT explanation for the code](https://chatgpt.com/share/67cb1712-6940-8004-9dd6-df6e5b2542c1)
+
+3️⃣ **Click Run (▶) and check the output!** 
+
 ✅ **Now you have installed dependencies and downloaded the dataset! 🎉**
 
 ---
@@ -174,57 +172,64 @@ ls -lh
 ## 📚 **4: Load and Preprocess the Dataset in Jupyter Notebook**
 
 **⚠️ Switch back to your Jupyter Notebook** for the following steps.
+## Step 1: Load the Dataset into a Pandas DataFrame 
+   
+### **➕🐍 Add a New Code Cell**    
+1️⃣ Click **+ Code** in Jupyter Notebook to add a new code cell.  
+2️⃣ Copy and paste the following code:  
 
-### **➕🐍 Add a New Code Cell**  
-1️⃣ Click **+ Code** in the top left to add a new code cell.  
-2️⃣ Copy and paste the following code into the new code cell.  
-🔗 [ChatGPT prompt to generate the code]()
+🔗 [ChatGPT prompt to generate the code](https://chatgpt.com/share/67e4bb8a-5610-8011-8921-f5442b100e1a)
+
 ```python
 # Import Pandas for data handling
-import pandas as pd
-import os  
+import pandas as pd  
 
 # Define dataset path
 dataset_path = "~/playstore_data/Google-Playstore.csv"  
 
 # Load dataset into Pandas DataFrame
-playstore_df = pd.read_csv(os.path.expanduser(dataset_path))  
+playstore_df = pd.read_csv(dataset_path)  
 
 # Display first few rows
 print(playstore_df.head())  
-
-# Show column names to understand the data structure
-print("\nDataset columns:", playstore_df.columns.tolist())
 ```
-🔗 [ChatGPT explanation for the code]()
-3️⃣ Click **Run** (▶) to see the data!
-✅ You should now see the first few rows of the dataset and its column names!
 
-## Step 2: Clean and Prepare Data for RAG
+🔗 [ChatGPT explanation for the code](https://chatgpt.com/share/67cb1d6c-9c98-8004-8d4e-71cacaa3d24d)  
 
-### **➕🐍 Add a New Code Cell**  
-1️⃣ Click **+ Code** in the top left to add a new code cell.  
-2️⃣ Copy and paste the following code into the new code cell.  
-🔗 [ChatGPT prompt to generate the code]()
+3️⃣ Click **Run** (▶) and check the output.
+
+✅ **You should now see your dataset displayed!** 🎉
+
+
+## Step 2: Clean and Prepare Data for RAG    
+
+### **➕🐍 Add a New Code Cell**    
+1️⃣ Click **+ Code** in Jupyter Notebook to add a new code cell.  
+2️⃣ Copy and paste the following code:  
+
+🔗 [ChatGPT prompt to generate the code](https://chatgpt.com/share/67e4bbce-aa0c-8011-9700-2634b4c45493)
+
 ```python
-# Check for missing values in the dataset
+# Check for missing values in the dataset - this helps identify data quality issues
 missing_values = playstore_df.isnull().sum()  
 print("Missing Values:\n", missing_values)  
 
-# Remove rows with missing values
+# Remove rows with missing values - ensures complete data for analysis
+# This step is important because incomplete data can cause errors in our analysis
 playstore_df.dropna(inplace=True)  
 
-# Remove duplicate entries
+# Remove duplicate entries - prevents bias from counting the same data multiple times
+# Duplicates can skew statistics and analysis results
 playstore_df.drop_duplicates(inplace=True)  
-
-# Check the shape of the dataset before and after cleaning
-print(f"Dataset shape after cleaning: {playstore_df.shape}")
 
 # Display cleaned dataset
 print(playstore_df.head())  
 ```
-🔗 [ChatGPT explanation for the code]()
-3️⃣ Click **Run** (▶) to clean the data!
+
+🔗 [ChatGPT explanation for the code](https://chatgpt.com/share/67cb1dbe-8580-8004-8d58-e95625a51e73)   
+
+3️⃣ Click **Run** (▶) and check the output.
+
 ✅ **Now your dataset is clean and ready for retrieval-augmented generation.**
 
 ---
@@ -234,7 +239,9 @@ print(playstore_df.head())
 ### **➕🐍 Add a New Code Cell**  
 1️⃣ Click **+ Code** in the top left to add a new code cell.  
 2️⃣ Copy and paste the following code into the new code cell.  
+
 🔗 [ChatGPT prompt to generate the code]()
+
 ```python
 # Import required libraries
 import numpy as np
@@ -242,15 +249,19 @@ from transformers import pipeline
 import faiss
 ```
 🔗 [ChatGPT explanation for the code]()
+
 3️⃣ Click **Run** (▶) to import the libraries!
 ✅ Libraries imported successfully!
 
 ## Step 2: Create Text Embeddings
 
 ### **➕🐍 Add a New Code Cell**  
+
 1️⃣ Click **+ Code** in the top left to add a new code cell.  
-2️⃣ Copy and paste the following code into the new code cell.  
+2️⃣ Copy and paste the following code into the new code cell. 
+ 
 🔗 [ChatGPT prompt to generate the code]()
+
 ```python
 # Define a simple function to create embeddings for our text data
 def create_embeddings(texts, dimension=768):
@@ -281,7 +292,9 @@ print(f"Created a knowledge base with {len(app_descriptions)} app descriptions")
 embeddings = create_embeddings(app_descriptions)
 print(f"Generated embeddings with shape: {embeddings.shape}")
 ```
+
 🔗 [ChatGPT explanation for the code]()
+
 3️⃣ Click **Run** (▶) to create embeddings!
 ✅ Embeddings created successfully!
 
@@ -289,8 +302,10 @@ print(f"Generated embeddings with shape: {embeddings.shape}")
 
 ### **➕🐍 Add a New Code Cell**  
 1️⃣ Click **+ Code** in the top left to add a new code cell.  
-2️⃢ Copy and paste the following code into the new code cell.  
+
+2️⃣ Copy and paste the following code into the new code cell.  
 🔗 [ChatGPT prompt to generate the code]()
+
 ```python
 # Build a FAISS index for fast similarity search
 dimension = embeddings.shape[1]  # Get the dimension of our embeddings
@@ -299,16 +314,21 @@ index.add(embeddings)  # Add our embeddings to the index
 
 print(f"Created FAISS index with {index.ntotal} vectors of dimension {dimension}")
 ```
+
 🔗 [ChatGPT explanation for the code]()
+
 3️⃣ Click **Run** (▶) to build the search index!
 ✅ FAISS index created successfully!
 
 ## Step 4: Load a Text Generation Model
 
 ### **➕🐍 Add a New Code Cell**  
+
 1️⃣ Click **+ Code** in the top left to add a new code cell.  
 2️⃣ Copy and paste the following code into the new code cell.  
+
 🔗 [ChatGPT prompt to generate the code]()
+
 ```python
 # Load a text generation model
 try:
@@ -326,15 +346,19 @@ except Exception as e:
     model = mock_model
 ```
 🔗 [ChatGPT explanation for the code]()
+
 3️⃣ Click **Run** (▶) to load the text generation model!
 ✅ Text generation model loaded successfully!
 
 ## Step 5: Define Query and Retrieve Information
 
 ### **➕🐍 Add a New Code Cell**  
+
 1️⃣ Click **+ Code** in the top left to add a new code cell.  
 2️⃣ Copy and paste the following code into the new code cell.  
+
 🔗 [ChatGPT prompt to generate the code]()
+
 ```python
 # Define a user query
 query = "What are the top categories in Google Playstore?"
@@ -365,16 +389,21 @@ Based on the above information, please answer the query.
 
 print("\nAugmented prompt created for the language model")
 ```
+
 🔗 [ChatGPT explanation for the code]()
+
 3️⃣ Click **Run** (▶) to retrieve relevant information!
 ✅ Retrieved similar documents and created augmented prompt!
 
 ## Step 6: Generate a Response
 
 ### **➕🐍 Add a New Code Cell**  
+
 1️⃣ Click **+ Code** in the top left to add a new code cell.  
 2️⃣ Copy and paste the following code into the new code cell.  
+
 🔗 [ChatGPT prompt to generate the code]()
+
 ```python
 # Generate response based on the augmented prompt
 if callable(model):  # Check if we're using the mock model
@@ -388,20 +417,22 @@ generated_response = output[0]['generated_text']
 # Print generated answer
 print("\nGenerated Answer:", generated_response)
 ```
+
 🔗 [ChatGPT explanation for the code]()
+
 3️⃣ Click **Run** (▶) to generate the response!
 ✅ Generated response based on retrieved information!
 
 ---
 
 ## 📊 **6: Analyzing Retrieval Efficiency**
+    
+### **➕🐍 Add a New Code Cell**    
+1️⃣ Click **+ Code** in Jupyter Notebook to add a new code cell.  
+2️⃣ Copy and paste the following code:  
+ 
+🔗 [ChatGPT prompt to generate the code](https://chatgpt.com/share/67e4bd03-6db8-8011-9561-b17cb2082979)
 
-## Step 1: Visualize Category Distribution
-
-### **➕🐍 Add a New Code Cell**  
-1️⃣ Click **+ Code** in the top left to add a new code cell.  
-2️⃣ Copy and paste the following code into the new code cell.  
-🔗 [ChatGPT prompt to generate the code]()
 ```python
 # Import visualization libraries
 import matplotlib.pyplot as plt  
@@ -420,11 +451,16 @@ plt.xticks(rotation=90)
 plt.title("Distribution of App Categories in Google Playstore")  
 
 # Display the plot
-plt.show()
+plt.show()  
 ```
-🔗 [ChatGPT explanation for the code]()
-3️⃣ Click **Run** (▶) to visualize the distribution!
-✅ Visualization of app categories created successfully!
+
+🔗 [ChatGPT explanation for the code](https://chatgpt.com/share/67cb1f85-ef38-8004-88b3-972f1e37ca9f)   
+
+3️⃣ Click **Run** (▶) and check the output.
+
+✅ **You should see a distribution of app categories.**
+
+<img src="https://github.com/user-attachments/assets/b1d73377-5b32-46de-9a8d-a38376673770" alt="Self-Service System" width="650">
 
 ---
 
