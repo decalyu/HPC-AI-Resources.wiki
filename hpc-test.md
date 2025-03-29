@@ -103,7 +103,7 @@ By combining **retrieval** with **generation**, RAG **significantly improves res
 
 ---
 
-## 💻 **3. Install Dependencies, Setup Kaggle, and Download Dataset**
+## 💻 **3. Install Dependencies and Download Dataset**
 
 **⚠️ In the Terminal window** (not your Jupyter notebook), run the following commands:
 
@@ -112,59 +112,21 @@ By combining **retrieval** with **generation**, RAG **significantly improves res
 pip install --user pandas seaborn matplotlib
 
 # Install libraries needed for RAG implementation
-pip install --user kaggle faiss-cpu transformers
+pip install --user faiss-cpu transformers
 
 # Install PyTorch (required for tensor operations with transformers)
 pip install --user torch
 
-# Temporarily add Kaggle to your system PATH
-export PATH=~/.local/bin:$PATH  
+# Create a directory for our project
+mkdir -p ~/rag_project
 
-# Permanently add Kaggle to your system PATH
-echo 'export PATH=~/.local/bin:$PATH' >> ~/.bashrc  
+# Navigate to project directory
+cd ~/rag_project
 
-# Apply the changes immediately
-source ~/.bashrc  
+# Download the Google Playstore dataset directly
+wget https://raw.githubusercontent.com/DrAlzahrani/HPC-AI-Resources/main/datasets/Google-Playstore-Sample.csv
 
-# Create a new directory for dataset storage
-mkdir -p ~/playstore_data  
-
-# Navigate to dataset directory
-cd ~/playstore_data  
-```
-
-**⚠️ Setting up Kaggle API:**
-To use the Kaggle API, you need to create an API token:
-1. Go to your Kaggle account settings (https://www.kaggle.com/me/account)
-2. Scroll down to "API" section and click "Create New API Token"
-3. This will download a kaggle.json file
-4. In the HPC environment, create a directory for Kaggle credentials:
-```bash
-mkdir -p ~/.kaggle
-```
-5. Create a new file ~/.kaggle/kaggle.json using a text editor:
-```bash
-nano ~/.kaggle/kaggle.json
-```
-6. Paste the contents from your downloaded kaggle.json file, which should look like:
-```json
-{"username":"yourusername","key":"yourkey"}
-```
-7. Save the file (Ctrl+O, Enter, then Ctrl+X)
-8. Set proper permissions:
-```bash
-chmod 600 ~/.kaggle/kaggle.json
-```
-
-**⚠️ Downloading Dataset:**
-```bash
-# Download the Google Playstore dataset from Kaggle
-kaggle datasets download -d gauthamp10/google-playstore-apps
-
-# Unzip the downloaded dataset
-unzip google-playstore-apps.zip
-
-# List extracted files to confirm successful download
+# Check that the file was downloaded successfully
 ls -lh
 ```
 
@@ -180,13 +142,20 @@ ls -lh
 
 ```python
 # Import Pandas for data handling
-import pandas as pd  
+import pandas as pd
+import os  
 
 # Define dataset path
-dataset_path = "~/playstore_data/Google-Playstore.csv"  
+dataset_path = "~/rag_project/Google-Playstore-Sample.csv"  
 
 # Load dataset into Pandas DataFrame
 playstore_df = pd.read_csv(os.path.expanduser(dataset_path))  
+
+# Display first few rows
+print(playstore_df.head())  
+
+# Show column names to understand the data structure
+print("\nDataset columns:", playstore_df.columns.tolist())
 
 # Display first few rows
 print(playstore_df.head())
