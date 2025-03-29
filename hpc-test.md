@@ -103,32 +103,71 @@ By combining **retrieval** with **generation**, RAG **significantly improves res
 
 ---
 
-## 💻 **3. Install Dependencies and Download Dataset**
+## 💻 **3. Install Dependencies, Setup Kaggle, and Download Dataset**
 
-**⚠️ In the Terminal window** (not your Jupyter notebook), run the following commands:
+1️⃣ Click **Terminal** in JupyterLab.    
+2️⃣ Run the following commands:    
+
+
+🔗 [ChatGPT prompt to generate the code](https://chatgpt.com/share/67e47823-3c90-8011-8100-ee17baede0a2)
 
 ```bash
-# Install essential data science and machine learning libraries
-pip install --user pandas seaborn matplotlib
+# Install Pandas, a powerful library for data manipulation and analysis, 
+# providing data structures like DataFrames for handling structured data.
+pip install --user pandas  
 
-# Install libraries needed for RAG implementation
-pip install --user faiss-cpu transformers
+# Install Seaborn, a statistical data visualization library built on top of Matplotlib, 
+# useful for creating informative and attractive graphs.
+pip install --user seaborn  
+
+# Install Matplotlib, a fundamental plotting library for Python, 
+# enabling the creation of static, animated, and interactive visualizations.
+pip install --user matplotlib  
+
+# Install the Kaggle API library, which allows users to download datasets, 
+# submit solutions, and interact with Kaggle's platform programmatically.
+pip install --user kaggle  
+
+# Install FAISS (Facebook AI Similarity Search), an efficient library for 
+# similarity search and clustering of dense vectors, optimized for fast retrieval.
+pip install --user faiss-cpu  
+
+# Install Hugging Face's Transformers library, which provides pre-trained models 
+# for various NLP tasks such as text classification, translation, and generation.
+pip install --user transformers   
 
 # Install PyTorch (required for tensor operations with transformers)
 pip install --user torch
 
-# Create a directory for our project
-mkdir -p ~/rag_project
+# Temporarily add Kaggle to your system PATH
+export PATH=~/.local/bin:$PATH  
 
-# Navigate to project directory
-cd ~/rag_project
+# Permanently add Kaggle to your system PATH
+echo 'export PATH=~/.local/bin:$PATH' >> ~/.bashrc  
 
-# Download the Google Playstore dataset directly
-wget https://raw.githubusercontent.com/DrAlzahrani/HPC-AI-Resources/main/datasets/Google-Playstore-Sample.csv
+# Apply the changes immediately
+source ~/.bashrc  
 
-# Check that the file was downloaded successfully
-ls -lh
+# Create a new directory for dataset storage
+mkdir -p ~/playstore_data  
+
+# Navigate to dataset directory
+cd ~/playstore_data  
+
+# Download the Google Playstore dataset from Kaggle
+# Note: This dataset may not be found. If you encounter an error,
+# you may need to check if the dataset still exists or manually download it.
+kaggle datasets download -d gauthamp10/google-playstore-apps  
+
+# Unzip the downloaded dataset
+unzip google-playstore-apps.zip  
+
+# List extracted files to confirm successful download
+ls -lh  
 ```
+🔗 [ChatGPT explanation for the code](https://chatgpt.com/share/67cb1712-6940-8004-9dd6-df6e5b2542c1)
+
+3️⃣ **Click Run (▶) and check the output!** 
 
 ✅ **Now you have installed dependencies and downloaded the dataset! 🎉**
 
